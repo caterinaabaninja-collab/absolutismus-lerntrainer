@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absolutismus Lerntrainer</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f0e9;
+  color: #29251f;
+}
+
+header {
+  background: linear-gradient(135deg, #28203e, #60477e);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  font-size: 30px;
+  margin: 5px;
+}
+
+header p {
+  color: #e5d9f5;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px #0001;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 17px;
+  background: #60477e;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #44315d;
+}
+
+nav button {
+  background: #eee8f5;
+  color: #38274f;
+}
+
+nav button.active {
+  background: #60477e;
+  color: white;
+}
+
+.container {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+
+h2 {
+  color: #60477e;
+}
+
+h3 {
+  color: #47345f;
+}
+
+.highlight {
+  background: #f0eafa;
+  border-left: 5px solid #60477e;
+  padding: 13px;
+  border-radius: 7px;
+  margin: 12px 0;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  margin: 9px 0;
+  text-align: left;
+  background: #f0eafa;
+  color: #29251f;
+  border: 2px solid transparent;
+}
+
+.option:hover {
+  background: #e2d6f0;
+}
+
+.correct {
+  background: #d9f4df !important;
+  border-color: #30934a !important;
+}
+
+.wrong {
+  background: #ffe0e0 !important;
+  border-color: #d34c4c !important;
+}
+
+.progress {
+  background: #e8e1ef;
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress-bar {
+  background: #805bb0;
+  height: 100%;
+  width: 0%;
+  transition: 0.3s;
+}
+
+.big {
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.flashcard {
+  text-align: center;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.flashcard h2 {
+  font-size: 25px;
+}
+
+.small {
+  color: #777;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+}
+
+@media(max-width: 500px) {
+  header h1 {
+    font-size: 24px;
+  }
+  nav button {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div style="font-size:45px">👑</div>
+  <h1>Absolutismus-Lerntrainer</h1>
+  <p>Lerne, übe und teste dein Wissen!</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('start',this)">Start</button>
+  <button onclick="showSection('lernen',this)">Lernen</button>
+  <button onclick="showSection('karten',this)">Lernkarten</button>
+  <button onclick="showSection('quiz',this)">Quiz</button>
+</nav>
+
+<div class="container">
+
+<!-- START -->
+
+<section id="start" class="section active">
+  <div class="card">
+    <h2>Willkommen! 🎓</h2>
+    <p>Willkommen beim Absolutismus-Lerntrainer. Hier kannst du alles Wichtige über den Absolutismus lernen und dein Wissen testen.</p>
+    <div class="highlight">
+      <strong>Dein Lernziel:</strong><br>
+      Verstehe, wie Könige ihre Macht ausübten, warum Ludwig XIV. so berühmt wurde und welche Merkmale den Absolutismus ausmachten.
+    </div>
+    <h3>Was möchtest du machen?</h3>
+    <p>📚 Lerne die wichtigsten Inhalte.</p>
+    <p>🧠 Wiederhole mit Lernkarten.</p>
+    <p>📝 Teste dich mit einem Quiz.</p>
+    <button onclick="showSection('lernen',document.querySelectorAll('nav button')[1])">Jetzt lernen →</button>
+  </div>
+
+  <div class="card">
+    <h2>⭐ Dein Lernfortschritt</h2>
+    <p id="scoreStart">Noch keine Quizfragen beantwortet.</p>
+    <p>Beantwortete Fragen: <strong id="answeredStart">0</strong></p>
+  </div>
+</section>
+
+<!-- LERNEN -->
+
+<section id="lernen" class="section">
+
+  <div class="card">
+    <h2>1. Was ist Absolutismus?</h2>
+    <p>Der Absolutismus war eine Herrschaftsform, bei der ein König möglichst uneingeschränkt regierte. Er hatte sehr viel Macht und bestimmte über wichtige Bereiche des Staates.</p>
+    <div class="highlight">
+      <strong>Merksatz:</strong> Beim Absolutismus liegt die politische Macht fast vollständig beim König.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Ludwig XIV. – der Sonnenkönig ☀️</h2>
+    <p>Ludwig XIV. war von 1643 bis 1715 König von Frankreich. Er gilt als berühmtester Vertreter des Absolutismus.</p>
+    <ul>
+      <li>Er wurde auch Sonnenkönig genannt.</li>
+      <li>Er stellte sich selbst als Mittelpunkt des Staates dar.</li>
+      <li>Er stärkte die königliche Macht.</li>
+      <li>Er machte den Hof zu einem wichtigen Zentrum seiner Herrschaft.</li>
+    </ul>
+    <div class="highlight">
+      <strong>Wichtig:</strong> Ludwig XIV. wird der Ausspruch „Der Staat bin ich“ zugeschrieben. Ob er ihn tatsächlich gesagt hat, ist historisch umstritten.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Das Schloss Versailles 🏰</h2>
+    <p>Ludwig XIV. ließ das Schloss Versailles zu einer riesigen Palastanlage ausbauen.</p>
+    <ul>
+      <li>Es war das Zentrum des königlichen Hofes.</li>
+      <li>Es zeigte den Reichtum und die Macht des Königs.</li>
+      <li>Adlige lebten dort und waren stark von der Gunst des Königs abhängig.</li>
+      <li>Der König konnte den Adel dadurch besser kontrollieren.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4. Die fünf Merkmale des Absolutismus</h2>
+
+    <h3>👑 1. Alleinherrschaft</h3>
+    <p>Der König konzentrierte die wichtigsten politischen Entscheidungen in seiner Hand.</p>
+
+    <h3>⛪ 2. Gottesgnadentum</h3>
+    <p>Der König behauptete, seine Macht von Gott erhalten zu haben. Dadurch sollte seine Herrschaft gerechtfertigt werden.</p>
+
+    <h3>💰 3. Merkantilismus</h3>
+    <p>Der Staat förderte die Wirtschaft, zum Beispiel durch Manufakturen, Handel und hohe Ausfuhren. Dadurch sollten die Staatseinnahmen steigen.</p>
+
+    <h3>⚔️ 4. Stehendes Heer</h3>
+    <p>Der König verfügte über ein dauerhaftes Heer, das nicht erst im Kriegsfall zusammengestellt werden musste.</p>
+
+    <h3>📜 5. Verwaltung und Beamte</h3>
+    <p>Beamte setzten die Entscheidungen des Königs in den verschiedenen Teilen des Landes um.</p>
+  </div>
+
+  <div class="card">
+    <h2>5. Gesellschaft im Absolutismus</h2>
+    <p>Die Gesellschaft in Frankreich war in drei Stände eingeteilt:</p>
+    <div class="highlight">
+      <strong>1. Stand: Klerus</strong><br>
+      Geistliche, zum Beispiel Bischöfe und Priester.
+    </div>
+    <div class="highlight">
+      <strong>2. Stand: Adel</strong><br>
+      Adlige mit besonderen Rechten und Privilegien.
+    </div>
+    <div class="highlight">
+      <strong>3. Stand: Bürger und Bauern</strong><br>
+      Die große Mehrheit der Bevölkerung. Sie trug einen großen Teil der Steuerlast.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>6. Warum endete der Absolutismus?</h2>
+    <p>In Frankreich geriet die Monarchie zunehmend in eine Krise. Hohe Staatsschulden, soziale Ungleichheit und die Ideen der Aufklärung trugen dazu bei.</p>
+    <p>1789 begann die Französische Revolution. Sie führte zum Ende der absoluten Monarchie in Frankreich.</p>
+    <div class="highlight">
+      <strong>Merke:</strong> 1789 – Beginn der Französischen Revolution.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📅 Wichtige Jahreszahlen</h2>
+    <ul>
+      <li><strong>1643:</strong> Ludwig XIV. wird König von Frankreich.</li>
+      <li><strong>1682:</strong> Der Hof Ludwigs XIV. befindet sich dauerhaft in Versailles.</li>
+      <li><strong>1715:</strong> Tod Ludwigs XIV.</li>
+      <li><strong>1789:</strong> Beginn der Französischen Revolution.</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- LERNKARTEN -->
+
+<section id="karten" class="section">
+  <div class="card">
+    <h2>🧠 Lernkarten</h2>
+    <p>Klicke auf die Karte, um die Antwort zu sehen.</p>
+    <div class="highlight flashcard" onclick="flipCard()">
+      <p class="small" id="cardNumber">Karte 1</p>
+      <h2 id="cardQuestion">Was bedeutet Absolutismus?</h2>
+      <p id="cardAnswer" style="display:none"></p>
+      <p class="small">👆 Zum Umdrehen tippen</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:10px">
+      <button onclick="previousCard()">← Zurück</button>
+      <button onclick="nextCard()">Weiter →</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz" class="section">
+  <div class="card">
+    <h2>📝 Das Absolutismus-Quiz</h2>
+    <p>Teste dein Wissen mit 12 Fragen!</p>
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <p id="questionCount">Frage 1 von 12</p>
+    <h3 id="question">Frage wird geladen...</h3>
+    <div id="options"></div>
+    <p id="feedback"></p>
+    <button id="nextButton" onclick="nextQuestion()" style="display:none">Nächste Frage →</button>
+    <div id="result" style="display:none;text-align:center">
+      <h2>🎉 Geschafft!</h2>
+      <p class="big" id="finalScore"></p>
+      <p id="resultText"></p>
+      <button onclick="restartQuiz()">Quiz wiederholen</button>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  👑 Absolutismus-Lerntrainer | Viel Erfolg beim Lernen!
+</footer>
+
+<script>
+
+// Navigation
+
+function showSection(id,button) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+}
+
+// Lernkarten
+
+const cards = [
+  ["Was bedeutet Absolutismus?","Eine Herrschaftsform, bei der der König nahezu uneingeschränkt regiert."],
+  ["Wer war Ludwig XIV.?","Der König von Frankreich und der berühmteste Vertreter des Absolutismus."],
+  ["Warum hieß Ludwig XIV. Sonnenkönig?","Die Sonne war sein Symbol. Er stellte sich als Mittelpunkt des Staates dar."],
+  ["Was war Versailles?","Ein prächtiges Schloss und das Zentrum des königlichen Hofes."],
+  ["Was bedeutet Gottesgnadentum?","Die Vorstellung, dass der König seine Macht direkt von Gott erhalten habe."],
+  ["Was ist Merkantilismus?","Eine staatlich gelenkte Wirtschaftspolitik zur Steigerung der Staatseinnahmen."],
+  ["Was ist ein stehendes Heer?","Eine dauerhaft bestehende Armee."],
+  ["Welche drei Stände gab es?","Klerus, Adel und den dritten Stand aus Bürgern und Bauern."],
+  ["Wann begann die Französische Revolution?","1789."],
+  ["Wann starb Ludwig XIV.?","1715."]
+];
+
+let cardIndex = 0;
+let flipped = false;
+
+function updateCard() {
+  document.getElementById("cardNumber").textContent =
+    "Karte " + (cardIndex+1) + " von " + cards.length;
+  document.getElementById("cardQuestion").textContent =
+    flipped ? "Antwort" : cards[cardIndex][0];
+  document.getElementById("cardAnswer").textContent =
+    cards[cardIndex][1];
+  document.getElementById("cardAnswer").style.display =
+    flipped ? "block" : "none";
+}
+
+function flipCard() {
+  flipped = !flipped;
+  updateCard();
+}
+
+function nextCard() {
+  cardIndex = (cardIndex+1) % cards.length;
+  flipped = false;
+  updateCard();
+}
+
+function previousCard() {
+  cardIndex = (cardIndex-1+cards.length) % cards.length;
+  flipped = false;
+  updateCard();
+}
+
+updateCard();
+
+// Quiz
+
+const questions = [
+  {
+    q:"Was ist Absolutismus?",
+    a:["Herrschaft des Volkes","Alleinherrschaft des Königs","Herrschaft des Parlaments","Herrschaft der Bauern"],
+    c:1,
+    e:"Der König besitzt die wichtigste politische Macht."
+  },
+  {
+    q:"Wie wurde Ludwig XIV. genannt?",
+    a:["Der Löwenkönig","Der Sonnenkönig","Der Eiserne König","Der Friedenskönig"],
+    c:1,
+    e:"Ludwig XIV. wurde als Sonnenkönig bezeichnet."
+  },
+  {
+    q:"In welchem Land regierte Ludwig XIV.?",
+    a:["Spanien","England","Frankreich","Preußen"],
+    c:2,
+    e:"Ludwig XIV. war König von Frankreich."
+  },
+  {
+    q:"Was war Versailles?",
+    a:["Ein Schlachtfeld","Ein Schloss","Ein Hafen","Eine Kirche"],
+    c:1,
+    e:"Versailles war das Zentrum des königlichen Hofes."
+  },
+  {
+    q:"Was bedeutet Gottesgnadentum?",
+    a:["Der König wird gewählt","Der König erhält seine Macht angeblich von Gott","Der Adel wählt den König","Das Volk regiert"],
+    c:1,
+    e:"Die Herrschaft des Königs wurde religiös begründet."
+  },
+  {
+    q:"Was bedeutet Merkantilismus?",
+    a:["Wirtschaftspolitik des Staates","Religionsfreiheit","Abschaffung des Handels","Demokratische Wahl"],
+    c:0,
+    e:"Der Staat förderte gezielt Wirtschaft und Handel."
+  },
+  {
+    q:"Was ist ein stehendes Heer?",
+    a:["Eine Armee nur im Krieg","Eine dauerhaft bestehende Armee","Eine Gruppe von Bauern","Eine Gruppe von Händlern"],
+    c:1,
+    e:"Das stehende Heer bestand dauerhaft."
+  },
+  {
+    q:"Welcher Stand gehörte zum Klerus?",
+    a:["Bauern","Händler","Geistliche","Soldaten"],
+    c:2,
+    e:"Zum Klerus gehörten beispielsweise Priester und Bischöfe."
+  },
+  {
+    q:"Welcher Stand musste einen großen Teil der Steuern tragen?",
+    a:["Der dritte Stand","Nur der König","Nur der Adel","Nur der Klerus"],
+    c:0,
+    e:"Der dritte Stand trug einen großen Teil der Steuerlast."
+  },
+  {
+    q:"Wann wurde Ludwig XIV. König?",
+    a:["1515","1643","1789","1715"],
+    c:1,
+    e:"Ludwig XIV. wurde 1643 König."
+  },
+  {
+    q:"Wann starb Ludwig XIV.?",
+    a:["1682","1789","1715","1643"],
+    c:2,
+    e:"Er starb im Jahr 1715."
+  },
+  {
+    q:"Wann begann die Französische Revolution?",
+    a:["1643","1715","1682","1789"],
+    c:3,
+    e:"Die Französische Revolution begann 1789."
+  }
+];
+
+let current = 0;
+let points = 0;
+let answered = 0;
+let locked = false;
+
+function loadQuestion() {
+  locked = false;
+  let q = questions[current];
+
+  document.getElementById("questionCount").textContent =
+    "Frage " + (current+1) + " von " + questions.length;
+
+  document.getElementById("progressBar").style.width =
+    (current/questions.length*100) + "%";
+
+  document.getElementById("question").textContent = q.q;
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("nextButton").style.display = "none";
+
+  let options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.a.forEach((answer,index) => {
+    let btn = document.createElement("button");
+    btn.textContent = answer;
+    btn.className = "option";
+    btn.onclick = () => checkAnswer(index,btn);
+    options.appendChild(btn);
+  });
+}
+
+function checkAnswer(index,button) {
+  if(locked) return;
+  locked = true;
+  answered++;
+
+  let q = questions[current];
+  let all = document.querySelectorAll(".option");
+
+  if(index === q.c) {
+    points++;
+    button.classList.add("correct");
+    document.getElementById("feedback").textContent =
+      "✅ Richtig! " + q.e;
+  } else {
+    button.classList.add("wrong");
+    all[q.c].classList.add("correct");
+    document.getElementById("feedback").textContent =
+      "❌ Leider falsch. " + q.e;
+  }
+
+  document.getElementById("nextButton").style.display = "inline-block";
+  document.getElementById("scoreStart").textContent =
+    points + " von " + answered + " richtig";
+  document.getElementById("answeredStart").textContent = answered;
+}
+
+function nextQuestion() {
+  current++;
+
+  if(current < questions.length) {
+    loadQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  document.getElementById("question").style.display = "none";
+  document.getElementById("options").style.display = "none";
+  document.getElementById("feedback").style.display = "none";
+  document.getElementById("nextButton").style.display = "none";
+  document.getElementById("questionCount").style.display = "none";
+  document.getElementById("progressBar").style.width = "100%";
+
+  document.getElementById("result").style.display = "block";
+
+  let percent = Math.round(points/questions.length*100);
+
+  document.getElementById("finalScore").textContent =
+    points + " / " + questions.length + " Punkte (" + percent + "%)";
+
+  let message = percent === 100
+    ? "🏆 Perfekt! Du bist ein Absolutismus-Profi!"
+    : percent >= 75
+    ? "👏 Sehr gut! Du kennst dich schon gut aus."
+    : percent >= 50
+    ? "👍 Gut gemacht! Wiederhole noch ein paar Themen."
+    : "📚 Übe weiter! Mit den Lernkarten wirst du besser.";
+
+  document.getElementById("resultText").textContent = message;
+  document.getElementById("scoreStart").textContent =
+    points + " von " + questions.length + " richtig";
+}
+
+function restartQuiz() {
+  current = 0;
+  points = 0;
+  answered = 0;
+
+  document.getElementById("question").style.display = "block";
+  document.getElementById("options").style.display = "block";
+  document.getElementById("feedback").style.display = "block";
+  document.getElementById("questionCount").style.display = "block";
+  document.getElementById("result").style.display = "none";
+
+  document.getElementById("scoreStart").textContent =
+    "Noch keine Quizfragen beantwortet.";
+  document.getElementById("answeredStart").textContent = "0";
+
+  loadQuestion();
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
